@@ -1,11 +1,11 @@
 {
   "name": "Huygensoft",
   "short_name": "Huygensoft",
-  "description": "Software development and IT consultancy.",
+  "description": "Software for lockers, kiosks and connected equipment.",
   "start_url": "/en",
   "display": "browser",
-  "background_color": "#f7f8fc",
-  "theme_color": "#5a55e8",
+  "background_color": "#ffffff",
+  "theme_color": "#1F2A44",
   "icons": [
     {
       "src": "/brand/huygensoft-mark-dark.png",

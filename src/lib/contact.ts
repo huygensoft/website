@@ -31,7 +31,7 @@ export function validateContact(payload: ContactPayload): Partial<Record<Contact
   return errors;
 }
 
-export async function submitContact(payload: ContactPayload) {
+export async function submitContact(payload: ContactPayload, idempotencyKey: string) {
   const endpoint = getContactEndpoint();
   if (!endpoint) throw new ContactApiError('configuration');
 
@@ -39,7 +39,7 @@ export async function submitContact(payload: ContactPayload) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Idempotency-Key': crypto.randomUUID(),
+      'Idempotency-Key': idempotencyKey,
     },
     body: JSON.stringify(payload),
   });

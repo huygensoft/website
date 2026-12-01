@@ -10,7 +10,6 @@ export default defineConfig({
     sourcemap: false,
   },
   server: {
-    allowedHosts: ['cc52-2a09-bac5-37ae-1f19-00-319-84.ngrok-free.app'],
     proxy: {
       '/api': {
         target: 'http://localhost:5209',

@@ -51,7 +51,7 @@ describe('validateContact', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(submitContact(validPayload)).resolves.toEqual({
+    await expect(submitContact(validPayload, idempotencyKey)).resolves.toEqual({
       id: '4f4f8200-a0c5-49ac-aac0-e9481133e22e',
       status: 'accepted',
       requestId: 'request-id',
@@ -72,6 +72,6 @@ describe('validateContact', () => {
   ] as const)('maps API status %i to %s', async (status, code) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status }));
 
-    await expect(submitContact(validPayload)).rejects.toEqual(new ContactApiError(code));
+    await expect(submitContact(validPayload, idempotencyKey)).rejects.toEqual(new ContactApiError(code));
   });
 });
