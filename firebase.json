@@ -9,6 +9,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
+      { "regex": "^/(it|nl|yo|ig|fr|de|es|pt|ar|zh)/(services/.+|work)$", "destination": "/en/:2", "type": 301 },
       {
         "source": "/index.html",
         "destination": "/en",
@@ -99,12 +100,6 @@
             "value": "DENY"
           }
         ]
-      }
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
       }
     ]
   }

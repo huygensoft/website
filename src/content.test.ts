@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { detectBrowserLocale, isLocale, localeOptions, translations } from './content';
+import { detectBrowserLocale, isLocale, loadTranslation, localeOptions } from './content';
 
 const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
 
@@ -11,18 +11,29 @@ afterEach(() => {
   }
 });
 
+describe('every language', () => {
+  it.each(localeOptions)('loads $label with its own text', async ({ code }) => {
+    const translation = await loadTranslation(code);
+    const english = await loadTranslation('en');
+    expect(translation.contact.topics.length).toBeGreaterThan(3);
+    if (code !== 'en') expect(translation.home.title).not.toBe(english.home.title);
+  });
+});
+
 describe('localized language packs', () => {
   it.each([
     { code: 'yo', label: 'Yorùbá', tag: 'yo' },
     { code: 'ig', label: 'Igbo', tag: 'ig' },
     { code: 'it', label: 'Italiano', tag: 'it-IT' },
     { code: 'nl', label: 'Nederlands', tag: 'nl-NL' },
-  ] as const)('registers $label as a complete locale', ({ code, label, tag }) => {
+  ] as const)('registers $label as a complete locale', async ({ code, label, tag }) => {
+    const translation = await loadTranslation(code);
+    const english = await loadTranslation('en');
     expect(localeOptions).toContainEqual(expect.objectContaining({ code, label, tag, direction: 'ltr' }));
     expect(isLocale(code)).toBe(true);
-    expect(translations[code].home.title).not.toBe(translations.en.home.title);
-    expect(translations[code].contact.submit).not.toBe(translations.en.contact.submit);
-    expect(translations[code].nav.skipToContent).not.toBe(translations.en.nav.skipToContent);
+    expect(translation.home.title).not.toBe(english.home.title);
+    expect(translation.contact.submit).not.toBe(english.contact.submit);
+    expect(translation.nav.skipToContent).not.toBe(english.nav.skipToContent);
   });
 
   it.each([
