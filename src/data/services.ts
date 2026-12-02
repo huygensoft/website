@@ -52,7 +52,7 @@ export const services: Service[] = [
   },
   {
     category: 'enterprise', slug: 'database-optimization', title: 'Database performance',
-    summary: 'Finding and fixing slow queries in SQL Server and PostgreSQL databases.',
+    summary: 'Finding and fixing slow queries in Oracle, SQL Server and PostgreSQL databases.',
     includes: ['Measurement of the slowest queries', 'Better indexes and table design', 'Changes to the program’s own queries'],
   },
   {
