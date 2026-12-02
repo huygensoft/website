@@ -28,6 +28,7 @@ export const work = {
   seo: { title: 'Past work | Huygensoft', description: 'Locker, phone system, mobile and Windows software projects by the founders of Huygensoft.' },
 };
 
+export const ukAddress = 'United Kingdom address';
 export const nigeriaOffice = 'Nigeria office';
 
 export const privacyNotice: { title: string; text: string }[] = [
