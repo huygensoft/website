@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getLocaleOption, type Locale, type Translation } from '../content';
-import { company, nigeriaOffice } from '../data/english';
+import { company, nigeriaOffice, ukAddress } from '../data/english';
 import { ContactApiError, submitContact, validateContact, type ContactErrorCode, type ContactField, type ContactPayload } from '../lib/contact';
 import { pathFor } from '../routes';
 import { EnglishText } from './shared';
@@ -70,9 +70,9 @@ export function ContactPage({ locale, t }: { locale: Locale; t: Translation }) {
     <aside className="contact-details">
       <h2>{t.contact.contactDetails}</h2>
       <p><a className="text-link" href={`mailto:${company.email}`}>{company.email}</a></p>
-      <h3>{t.common.registeredOffice}</h3>
-      <address dir="ltr">{company.registeredOffice.map((line) => <span key={line}>{line}</span>)}</address>
       <EnglishText as="div" locale={locale}>
+        <h3>{ukAddress}</h3>
+        <address>{company.registeredOffice.map((line) => <span key={line}>{line}</span>)}</address>
         <h3>{nigeriaOffice}</h3>
         <address>{company.lagosOffice.map((line) => <span key={line}>{line}</span>)}</address>
       </EnglishText>
