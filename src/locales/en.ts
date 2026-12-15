@@ -5,7 +5,7 @@ const english: Translation = {
   common: { getInTouch: 'Tell us about your project', exploreServices: 'See our services', viewServices: 'View all services', backHome: 'Back to home', companyNumber: 'Company number', registeredIn: 'Registered in England and Wales', registeredOffice: 'Registered office', },
   home: {
     title: 'Software for lockers, kiosks and connected equipment',
-    body: 'Huygensoft builds the control software, mobile apps and online systems that make equipment work. We are a UK company and work with clients in any country.',
+    body: 'Huygensoft builds bespoke smart locker and kiosk platforms: the software on the locker, controller integration, mobile apps and a locker management website, as your own system rather than a locker maker’s platform. We are a UK company and work with clients in any country.',
     servicesEyebrow: 'What we do',
     stepsEyebrow: 'How a project runs',
     steps: [
@@ -22,7 +22,7 @@ const english: Translation = {
   },
   company: {
     title: 'About Huygensoft',
-    body: 'Huygensoft is led by its founders, with companies in the United Kingdom and Nigeria. We build software for lockers, kiosks and connected equipment.',
+    body: 'Huygensoft is led by its founders, who have built software for lockers, kiosks and businesses since 2020. We have companies in Nigeria, since 2022, and the United Kingdom, since 2026.',
     legalTitle: 'Company information',
   },
   contact: {
@@ -35,7 +35,7 @@ const english: Translation = {
   privacy: { title: 'Privacy notice', intro: 'How Huygensoft Limited handles information from this website.', collectionTitle: 'What we collect', collectionBody: 'The details you choose to provide: your name, email, company, phone number, topic and message.', useTitle: 'Why we use it', useBody: 'To understand and reply to your enquiry, and to keep an appropriate record of that conversation.', retentionTitle: 'How long we keep it', retentionBody: 'Only for as long as we need to reply, manage the relationship and meet our legal obligations.', contactTitle: 'Your questions', contactBody: 'Contact reach@huygensoft.com about privacy or your information.' },
   footer: { line: 'Software for lockers, kiosks and connected equipment.', legal: 'Huygensoft Limited · Company No. 17250183', privacy: 'Privacy notice', companyLink: 'Company information' },
   seo: {
-    home: { title: 'Huygensoft | Software for lockers, kiosks and equipment', description: 'UK software company building control software, mobile apps and online systems for lockers, kiosks and other equipment. Projects from any country.' },
+    home: { title: 'Huygensoft | Bespoke smart locker and kiosk software, UK', description: 'UK software development company building bespoke smart locker and kiosk software: control software, mobile apps and management websites, for any country.' },
     services: { title: 'Services | Huygensoft', description: 'Locker and kiosk software, online systems and databases, 3CX phone system integration, and updates to older Windows software.' },
     company: { title: 'About | Huygensoft', description: 'Huygensoft builds software for lockers, kiosks and connected equipment, with companies in the United Kingdom and Nigeria.' },
     contact: { title: 'Contact | Huygensoft', description: 'Tell Huygensoft about your locker, kiosk, equipment or software project. Email reach@huygensoft.com or use the enquiry form.' },
