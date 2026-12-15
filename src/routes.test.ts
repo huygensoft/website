@@ -10,8 +10,9 @@ describe('routes', () => {
 
   it('sends English-only pages to English and unknown pages to not found', () => {
     expect(resolveRoute('/fr/work')).toEqual({ kind: 'redirect', to: workPath });
+    expect(resolveRoute('/de/guides/unlock-lockers-by-phone')).toEqual({ kind: 'redirect', to: '/en/guides/unlock-lockers-by-phone' });
     expect(resolveRoute('/de/services/locker/locker-api-services')).toEqual({ kind: 'redirect', to: '/en/services/locker/locker-api-services' });
-    for (const path of ['/en/nothing', '/xx', '/en/services/locker/nothing', '/en/home', '/en/contact/extra']) expect(resolveRoute(path).kind).toBe('notFound');
+    for (const path of ['/en/nothing', '/xx', '/en/services/locker/nothing', '/en/home', '/en/contact/extra', '/en/guides', '/en/guides/other']) expect(resolveRoute(path).kind).toBe('notFound');
   });
 
   it('keeps the visitor on a related page when the language changes', () => {

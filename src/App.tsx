@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ContactPage } from './components/ContactPage';
+import { Illustration, LockerIcon } from './components/Illustrations';
 import { EnglishText, Icon } from './components/shared';
 import { getTranslation, loadTranslation, preferredLocale, localeOptions, type Locale, type Page, type Translation } from './content';
-import { company, privacyNotice, projects, work, type Project } from './data/english';
+import { company, lockerQuestions, phoneGuide, privacyNotice, projects, work, type Project } from './data/english';
 import { getCategory, getServicesForCategory, serviceCategories, servicePath, type Service } from './data/services';
 import { getSiteUrl } from './lib/config';
 import { pathFor, pathInLocale, resolveRoute, workPath, type RouteInfo } from './routes';
@@ -76,11 +77,20 @@ function ClosingCall({ locale, t }: PageProps) {
   );
 }
 
-function ProjectSummary({ project }: { project: Project }) {
+function ProjectSummary({ project, full }: { project: Project; full?: boolean }) {
+  const details = full && project.built;
   return (
-    <article className="project">
-      <h3>{project.title}</h3>
-      <div><p>{project.summary}</p><p className="project__details">{project.client ? `${project.client}, ${project.when}` : project.when}</p></div>
+    <article className={details ? 'project project--full' : 'project'}>
+      <div><h3>{project.title}</h3>{project.client && <p className="project__details">{project.client}</p>}</div>
+      <div>
+        {details ? (
+          <>
+            <h4>The need</h4><p>{project.need}</p>
+            <h4>What was built</h4><ul>{project.built!.map((item) => <li key={item}>{item}</li>)}</ul>
+            {project.technology && <><h4>Technology</h4><p>{project.technology}</p></>}
+          </>
+        ) : <p>{project.summary}</p>}
+      </div>
     </article>
   );
 }
@@ -98,12 +108,17 @@ function Home({ locale, t }: PageProps) {
               {locale === 'en' ? <Link className="hero__link" to={workPath}>See past work</Link> : <Link className="hero__link" to={pathFor(locale, 'services')}>{t.common.exploreServices}</Link>}
             </div>
           </div>
+          <Illustration name="lockerBank" className="hero__art" english={locale !== 'en'} />
         </div>
       </section>
 
       <section className="section">
         <div className="shell split">
-          <div><h2>{t.home.servicesEyebrow}</h2><Link className="text-link" to={pathFor(locale, 'services')}>{t.common.viewServices}</Link></div>
+          <div>
+            <h2>{t.home.servicesEyebrow}</h2>
+            <Link className="text-link" to={pathFor(locale, 'services')}>{t.common.viewServices}</Link>
+            {locale === 'en' && <p className="guide-link"><Link to={phoneGuide.path}>Guide: opening lockers by phone</Link></p>}
+          </div>
           <EnglishText as="ul" locale={locale} className="line-list">
             {serviceCategories.map((category) => <li key={category.id}><Link to={`${pathFor(locale, 'services')}#${category.id}`}><strong>{category.title}</strong><span>{category.summary}</span></Link></li>)}
           </EnglishText>
@@ -114,7 +129,7 @@ function Home({ locale, t }: PageProps) {
         <div className="shell">
           <h2>{work.title}</h2>
           <p className="section__intro">{work.body}</p>
-          {projects.slice(0, 3).map((project) => <ProjectSummary key={project.title} project={project} />)}
+          {projects.filter((project) => project.built).map((project) => <ProjectSummary key={project.title} project={project} />)}
           <Link className="text-link" to={workPath}>See all past work</Link>
         </div>
       </EnglishText>
@@ -138,7 +153,11 @@ function ServicesPage({ locale, t }: PageProps) {
       <EnglishText as="div" locale={locale} className="shell service-groups">
         {serviceCategories.map((category) => (
           <section id={category.id} className="split service-group" key={category.id}>
-            <div><h2>{category.title}</h2><p>{category.summary}</p></div>
+            <div>
+              <h2>{category.id === 'locker' && <LockerIcon />}{category.title}</h2>
+              <p>{category.summary}</p>
+              {category.id === 'locker' && locale === 'en' && <p className="guide-link"><Link to={phoneGuide.path}>Guide: opening lockers by phone</Link></p>}
+            </div>
             <ul className="line-list">
               {getServicesForCategory(category.id).map((service) => <li key={service.slug}><Link to={servicePath(service)}><strong>{service.title}</strong><span>{service.summary}</span></Link></li>)}
             </ul>
@@ -150,9 +169,51 @@ function ServicesPage({ locale, t }: PageProps) {
   );
 }
 
+const lockerQuestionsPath = '/en/services/locker/locker-desktop-application';
+
+function LockerQuestions() {
+  return (
+    <section id="questions" className="section section--tinted">
+      <div className="shell">
+        <h2>{lockerQuestions.title}</h2>
+        <dl className="questions">{lockerQuestions.items.map((item) => <div key={item.question}><dt>{item.question}</dt><dd>{item.answer}</dd></div>)}</dl>
+      </div>
+    </section>
+  );
+}
+
+function GuidePage({ t }: { t: Translation }) {
+  const { table } = phoneGuide;
+  return (
+    <>
+      <PageIntro title={phoneGuide.title} body={phoneGuide.intro}><p className="page-intro__note">{phoneGuide.updated}</p></PageIntro>
+      <div className="shell section prose">
+        <Illustration name="phoneUnlock" caption="An illustration of opening a locker with a phone." />
+        <section><h2>{phoneGuide.answers.title}</h2><dl className="answers">{phoneGuide.answers.items.map((item) => <div key={item.question}><dt>{item.question}</dt><dd>{item.answer}</dd></div>)}</dl></section>
+        {phoneGuide.sections.map((section) => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map((text) => <p key={text}>{text}</p>)}</section>)}
+        <div className="table-wrap">
+          <table>
+            <caption>{table.caption}</caption>
+            <thead><tr>{table.headings.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead>
+            <tbody>{table.rows.map(([method, ...cells]) => <tr key={method}><th scope="row">{method}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <section><h2>{phoneGuide.choosing.title}</h2><ul>{phoneGuide.choosing.items.map((item) => <li key={item}>{item}</li>)}</ul></section>
+        <section>
+          <h2>Related services</h2>
+          <ul className="plain-links">{getServicesForCategory('locker').map((item) => <li key={item.slug}><Link to={servicePath(item)}>{item.title}</Link></li>)}</ul>
+        </section>
+      </div>
+      <ClosingCall locale="en" t={t} />
+    </>
+  );
+}
+
 function ServicePage({ service, t }: { service: Service; t: Translation }) {
   const category = getCategory(service.category);
   const related = getServicesForCategory(service.category).filter((item) => item.slug !== service.slug);
+  const isLocker = service.category === 'locker';
+  const showQuestions = servicePath(service) === lockerQuestionsPath;
   return (
     <>
       <PageIntro title={service.title} body={service.summary}>
@@ -160,11 +221,20 @@ function ServicePage({ service, t }: { service: Service; t: Translation }) {
       </PageIntro>
       <div className="shell section service-detail">
         <div>
+          {service.illustration && <Illustration name={service.illustration} caption="An illustration of the kind of system we build." />}
           <section><h2>What it can include</h2><ul>{service.includes.map((item) => <li key={item}>{item}</li>)}</ul></section>
           <Link className="button" to={pathFor('en', 'contact')}>{t.common.getInTouch}</Link>
         </div>
-        <aside><h2>{category.title}</h2><ul className="plain-links">{related.map((item) => <li key={item.slug}><Link to={servicePath(item)}>{item.title}</Link></li>)}</ul></aside>
+        <aside>
+          <h2>{category.title}</h2>
+          <ul className="plain-links">
+            {related.map((item) => <li key={item.slug}><Link to={servicePath(item)}>{item.title}</Link></li>)}
+            {isLocker && !showQuestions && <li><Link to={`${lockerQuestionsPath}#questions`}>{lockerQuestions.title}</Link></li>}
+            {isLocker && <li><Link to={phoneGuide.path}>Guide: opening lockers by phone</Link></li>}
+          </ul>
+        </aside>
       </div>
+      {showQuestions && <LockerQuestions />}
     </>
   );
 }
@@ -174,7 +244,9 @@ function WorkPage({ t }: { t: Translation }) {
     <>
       <PageIntro title={work.title} body={work.body} />
       <div className="shell section">
-        {projects.map((project) => <ProjectSummary key={project.title} project={project} />)}
+        {projects.filter((project) => project.built).map((project) => <ProjectSummary key={project.title} project={project} full />)}
+        <h2 className="work__earlier">Earlier work</h2>
+        {projects.filter((project) => !project.built).map((project) => <ProjectSummary key={project.title} project={project} />)}
       </div>
       <ClosingCall locale="en" t={t} />
     </>
@@ -272,6 +344,7 @@ function Footer({ locale, t }: PageProps) {
 function PageContent({ route, locale, t }: PageProps & { route: RouteInfo }) {
   if (route.kind === 'service') return <ServicePage key={route.service.slug} service={route.service} t={t} />;
   if (route.kind === 'work') return <WorkPage t={t} />;
+  if (route.kind === 'guide') return <GuidePage t={t} />;
   if (route.kind !== 'page') return <NotFoundPage locale={locale} t={t} />;
   switch (route.page) {
     case 'home': return <Home locale={locale} t={t} />;

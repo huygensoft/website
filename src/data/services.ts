@@ -1,3 +1,5 @@
+import type { IllustrationName } from '../components/Illustrations';
+
 export type ServiceCategoryId = 'locker' | 'enterprise' | '3cx' | 'modernization' | 'specialized';
 
 export type ServiceCategory = { id: ServiceCategoryId; title: string; summary: string };
@@ -9,10 +11,13 @@ export type Service = {
   title: string;
   summary: string;
   includes: string[];
+  /** Search-engine title, when it should say more than the heading. */
+  seoTitle?: string;
+  illustration?: IllustrationName;
 };
 
 export const serviceCategories: ServiceCategory[] = [
-  { id: 'locker', title: 'Lockers, kiosks and equipment', summary: 'Software that runs on the equipment, controls it remotely and gives people a simple way to use it.' },
+  { id: 'locker', title: 'Smart lockers, kiosks and equipment', summary: 'Bespoke locker systems built as your own platform: software on the locker, controller integration, remote control, locker management and mobile apps.' },
   { id: 'enterprise', title: 'Online systems and databases', summary: 'The servers, databases and programs behind a product or business.' },
   { id: '3cx', title: '3CX phone systems', summary: 'Links between a 3CX phone system and the other software a business uses.' },
   { id: 'modernization', title: 'Updating older software', summary: 'Moving software a business depends on to current, supported technology.' },
@@ -21,24 +26,24 @@ export const serviceCategories: ServiceCategory[] = [
 
 export const services: Service[] = [
   {
-    category: 'locker', slug: 'locker-desktop-application', title: 'Locker and kiosk software',
-    summary: 'A Windows application that runs on the locker or kiosk and controls its hardware.',
+    category: 'locker', slug: 'locker-desktop-application', title: 'Smart locker and kiosk software', seoTitle: 'Bespoke smart locker and kiosk software', illustration: 'lockerBank',
+    summary: 'A Windows application that runs on the smart locker or kiosk, controls its hardware and can keep working if the connection drops.',
     includes: ['Touchscreen interface for customers and staff', 'Control of locks, screens, scanners and sensors', 'Automatic restart and software updates'],
   },
   {
-    category: 'locker', slug: 'locker-api-services', title: 'Remote control and connections',
+    category: 'locker', slug: 'locker-api-services', title: 'Remote locker control and connections', seoTitle: 'Remote smart locker control and APIs', illustration: 'architecture',
     summary: 'A secure service that opens doors, checks access codes and records what happened, from anywhere.',
     includes: ['Remote opening and status checks', 'Access codes and sign-in by text message', 'A record of every action'],
   },
   {
-    category: 'locker', slug: 'locker-admin-dashboard', title: 'Management website',
-    summary: 'A website where your staff can see and manage every unit.',
+    category: 'locker', slug: 'locker-admin-dashboard', title: 'Locker management website', seoTitle: 'Smart locker management website', illustration: 'dashboard',
+    summary: 'A website where your staff can see and manage every locker, door and user.',
     includes: ['The status of each unit and door', 'Alerts, for example when a door is left open', 'Users, access codes and permissions'],
   },
   {
-    category: 'locker', slug: 'locker-mobile-application', title: 'Mobile apps',
-    summary: 'Android and iPhone apps that let people use the equipment from their phone.',
-    includes: ['Notices when something is ready to collect', 'One-time codes and QR codes', 'Account settings and usage history'],
+    category: 'locker', slug: 'locker-mobile-application', title: 'Locker mobile apps', seoTitle: 'Smart locker apps for iPhone and Android', illustration: 'phoneUnlock',
+    summary: 'Android and iPhone apps that let people open lockers and use the equipment from their phone.',
+    includes: ['Notices when something is ready to collect', 'One-time codes and QR codes', 'Unlocking by Bluetooth or NFC'],
   },
   {
     category: 'enterprise', slug: 'secure-financial-apis', title: 'Online services and APIs',

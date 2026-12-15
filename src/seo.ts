@@ -1,5 +1,5 @@
 import { getLocaleOption, getTranslation, localeOptions, type Locale } from './content';
-import { company, work } from './data/english';
+import { company, phoneGuide, work } from './data/english';
 import { getCategory, servicePath } from './data/services';
 import { pathFor, workPath, type RouteInfo } from './routes';
 
@@ -58,11 +58,28 @@ export function getSeo(route: RouteInfo, siteUrl = defaultSiteUrl): Seo {
     };
   }
   if (route.kind === 'work') return { ...base, ...work.seo, path: workPath };
+  if (route.kind === 'guide') {
+    return {
+      ...base,
+      ...phoneGuide.seo,
+      path: phoneGuide.path,
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: phoneGuide.title,
+        description: phoneGuide.seo.description,
+        dateModified: '2026-12-15',
+        url: `${siteUrl}${phoneGuide.path}`,
+        author: { '@id': `${siteUrl}/#organization`, '@type': 'Organization', name: 'Huygensoft' },
+        publisher: { '@id': `${siteUrl}/#organization`, '@type': 'Organization', name: 'Huygensoft' },
+      },
+    };
+  }
   if (route.kind === 'service') {
     const { service } = route;
     return {
       ...base,
-      title: `${service.title} | Huygensoft`,
+      title: `${service.seoTitle ?? service.title} | Huygensoft`,
       description: service.summary,
       path: servicePath(service),
       structuredData: breadcrumb(siteUrl, [['Services', pathFor('en', 'services')], [getCategory(service.category).title, `${pathFor('en', 'services')}#${service.category}`], [service.title, servicePath(service)]]),
