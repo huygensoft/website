@@ -11,21 +11,50 @@ export const company = {
   x: 'https://x.com/huygensoft',
 } as const;
 
-export type Project = { title: string; client?: string; when: string; summary: string };
+export type Project = {
+  title: string;
+  client?: string;
+  summary: string;
+  need?: string;
+  built?: string[];
+  technology?: string;
+};
 
 export const projects: Project[] = [
-  { title: 'Locker software and remote opening', client: 'PrefixOn, Israel', when: '2021 to 2023', summary: 'A Windows application that runs the lockers, with remote opening, sign-in by text message and a Hebrew interface.' },
-  { title: 'Locker kiosk software', client: 'On Q Property Management, United States', when: '2021', summary: 'A Windows application for customers and staff to use existing lockers, followed by a second version with door and temperature alerts.' },
-  { title: '3CX call control', when: '2020 to 2021', summary: 'Software that controls calls on a 3CX phone system.' },
-  { title: 'Cross-platform mobile app', when: '2020 to 2021', summary: 'A mobile app that runs on different types of phone.' },
-  { title: 'Automatic printing', when: '2020', summary: 'A service that prints documents as new information arrives.' },
-  { title: 'Windows background program', when: '2020', summary: 'A Windows 10 program that runs in the background and alerts the user when set conditions are met.' },
+  {
+    title: 'Locker system with remote opening',
+    client: 'PrefixOn, Israel',
+    summary: 'Software that runs the client’s lockers, checks each customer’s code with their server and lets staff open doors remotely, with a Hebrew interface.',
+    need: 'The lockers could only be controlled through the manufacturer’s programming library. The client needed software for customers at the locker and a way for staff to open doors from anywhere.',
+    built: [
+      'A Windows application where customers enter their code. The code is checked with the client’s server before the right door opens.',
+      'Door control through the manufacturer’s library, with open and close commands for each door.',
+      'An online service (API) that lets staff open lockers remotely.',
+      'A Hebrew interface for customers.',
+    ],
+    technology: 'C#, .NET, Windows Forms, ASP.NET Core',
+  },
+  {
+    title: 'Parcel locker kiosk software, two versions',
+    client: 'On Q Property Management, United States',
+    summary: 'Secure kiosk software for parcel lockers, linked to the client’s online system, followed by encrypted QR unlock codes and alerts for doors left open and high temperatures.',
+    need: 'The client had parcel lockers with a built-in Windows 10 computer but only a hardware test program. They needed software their customers and staff could use, connected to their own online system, without exposing Windows.',
+    built: [
+      'Version 1: a kiosk application for customers and staff that locks down Windows, checks access codes with the client’s online service and opens the right door.',
+      'An installer for Windows 10, with source code delivered to the client’s Git repository and tested remotely on their lockers.',
+      'Version 2: time-limited QR unlock codes, encrypted with AES-256 and checked on the locker itself, so a door can open even if the online service cannot be reached.',
+      'Monitoring that alerts the client’s system when a door is left open or the temperature rises too high, with limits set in a configuration file.',
+    ],
+    technology: 'C#, .NET, Windows 10, AES-256 encryption, REST API integration, MSI installer',
+  },
+  { title: '3CX call control', summary: 'Software that controls calls on a 3CX phone system.' },
+  { title: 'Cross-platform mobile app', summary: 'A mobile app that runs on different types of phone.' },
 ];
 
 export const work = {
   title: 'Past work',
   body: 'Our founders have built locker, kiosk and business software since 2020. Huygensoft has been registered in Nigeria since 2022 and in the United Kingdom since 2026.',
-  seo: { title: 'Past work | Huygensoft', description: 'Locker, phone system, mobile and Windows software projects by the founders of Huygensoft.' },
+  seo: { title: 'Past work | Huygensoft', description: 'Smart locker and parcel locker software projects by the founders of Huygensoft: kiosk software, remote opening, encrypted QR codes and monitoring.' },
 };
 
 export const lockerQuestions = {

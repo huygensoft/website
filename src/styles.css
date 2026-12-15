@@ -102,7 +102,13 @@ main:focus { outline: none; }
 .line-list a:hover strong { text-decoration: underline; text-underline-offset: .25em; }
 .split > div > .text-link { display: inline-block; margin-top: 1rem; }
 .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 4rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.project__details { font-size: .95rem; }
+.project__details { margin-top: .4rem; font-size: .95rem; }
+.project--full h4 { margin: 1.2rem 0 .35rem; color: var(--ink); font-size: 1rem; }
+.project--full h4:first-child { margin-top: 0; }
+.project--full ul { padding-inline-start: 1.2em; }
+.project--full li + li { margin-top: .35rem; }
+.work__earlier { margin-top: 4rem; }
+.work__earlier + .project { margin-top: 1.5rem; }
 .project + .text-link { display: inline-block; margin-top: 2rem; }
 .page-intro + .section .project:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .project p + p { margin-top: .4rem; }

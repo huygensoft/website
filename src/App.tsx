@@ -77,11 +77,20 @@ function ClosingCall({ locale, t }: PageProps) {
   );
 }
 
-function ProjectSummary({ project }: { project: Project }) {
+function ProjectSummary({ project, full }: { project: Project; full?: boolean }) {
+  const details = full && project.built;
   return (
-    <article className="project">
-      <h3>{project.title}</h3>
-      <div><p>{project.summary}</p><p className="project__details">{project.client ? `${project.client}, ${project.when}` : project.when}</p></div>
+    <article className={details ? 'project project--full' : 'project'}>
+      <div><h3>{project.title}</h3>{project.client && <p className="project__details">{project.client}</p>}</div>
+      <div>
+        {details ? (
+          <>
+            <h4>The need</h4><p>{project.need}</p>
+            <h4>What was built</h4><ul>{project.built!.map((item) => <li key={item}>{item}</li>)}</ul>
+            {project.technology && <><h4>Technology</h4><p>{project.technology}</p></>}
+          </>
+        ) : <p>{project.summary}</p>}
+      </div>
     </article>
   );
 }
@@ -120,7 +129,7 @@ function Home({ locale, t }: PageProps) {
         <div className="shell">
           <h2>{work.title}</h2>
           <p className="section__intro">{work.body}</p>
-          {projects.slice(0, 3).map((project) => <ProjectSummary key={project.title} project={project} />)}
+          {projects.filter((project) => project.built).map((project) => <ProjectSummary key={project.title} project={project} />)}
           <Link className="text-link" to={workPath}>See all past work</Link>
         </div>
       </EnglishText>
@@ -235,7 +244,9 @@ function WorkPage({ t }: { t: Translation }) {
     <>
       <PageIntro title={work.title} body={work.body} />
       <div className="shell section">
-        {projects.map((project) => <ProjectSummary key={project.title} project={project} />)}
+        {projects.filter((project) => project.built).map((project) => <ProjectSummary key={project.title} project={project} full />)}
+        <h2 className="work__earlier">Earlier work</h2>
+        {projects.filter((project) => !project.built).map((project) => <ProjectSummary key={project.title} project={project} />)}
       </div>
       <ClosingCall locale="en" t={t} />
     </>
